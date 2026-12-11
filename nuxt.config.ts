@@ -6,18 +6,25 @@
 // Code under GPL v3.0 licence
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import pkg from './package.json';
+
 export default defineNuxtConfig({
+  // Any value of DEBUG (even "false") turns on the debug mode of Nitro, which breaks the
+  // production server (vue/timing.js not found).
+  debug: false,
+  nitro: { debug: false, timing: false },
+  ssr: false,
   devtools: { enabled: true },
   css: ['vuetify/lib/styles/main.sass', '@mdi/font/css/materialdesignicons.min.css'],
 
   build: {
-    transpile: ['vuetify', 'chart.js'],
+    transpile: ['vuetify'],
   },
 
   app: {
     head: {
       link: [{ rel: 'icon', type: 'image/png', href: '/favicon.png' }],
-      title: 'mouseTube',
+      titleTemplate: '%s %separator mouseTube',
     },
   },
 
@@ -25,6 +32,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'http://127.0.0.1:8000/api',
+      siteUrl: process.env.NUXT_PUBLIC_SITE_URL || '',
+      appVersion: pkg.version,
     },
   },
 });
