@@ -9,6 +9,7 @@ Code under GPL v3.0 licence
 
 <script setup>
 import FileDetails from '@/components/FileDetails.vue';
+import UsvDetections from '@/components/UsvDetections.vue';
 import { doiLink, downloadLink } from '@/composables/zenodoLink';
 import { countDownload, fileFacts, fileName, personName } from '@/composables/fileFacts';
 ////////////////////////////////
@@ -400,6 +401,21 @@ onMounted(() => {
                         </v-expansion-panel-title>
                         <v-expansion-panel-text>
                           <FileDetails :file="file" />
+                        </v-expansion-panel-text>
+                      </v-expansion-panel>
+                      <v-expansion-panel v-if="file.usv_detections?.length">
+                        <v-expansion-panel-title>
+                          <v-icon size="18" class="me-2">mdi-waveform</v-icon>
+                          USV detections
+                          <span
+                            v-for="d in file.usv_detections"
+                            :key="d.tool"
+                            class="text-caption text-medium-emphasis ms-3 d-none d-sm-inline"
+                            >{{ d.label }} {{ d.summary.calls }}</span
+                          >
+                        </v-expansion-panel-title>
+                        <v-expansion-panel-text>
+                          <UsvDetections :file-id="file.id" :detections="file.usv_detections" />
                         </v-expansion-panel-text>
                       </v-expansion-panel>
                     </v-expansion-panels>
