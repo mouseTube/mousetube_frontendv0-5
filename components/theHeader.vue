@@ -54,7 +54,7 @@ const links = [
       <!-- Navigation links -->
       <v-col cols="auto" class="nav-links d-flex justify-center align-center" v-if="!smAndDown">
         <template v-for="link in links" :key="link.to">
-          <nuxt-link :to="link.to" class="nav-item px-2" exact-active-class="active-link">
+          <nuxt-link :to="link.to" class="nav-item" exact-active-class="active-link">
             <span class="nav-link-content">
               <component :is="link.icon" class="nav-icon audio-hover-icon" />
               <span class="nav-label">{{ link.label }}</span>
@@ -324,11 +324,14 @@ const links = [
   text-decoration: none;
 }
 
+/* in the middle of the whole bar, not of the room left by the logo */
 .nav-links {
-  gap: 12px;
-  flex: 1 1 0;
-  min-width: 0;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(4px, 2vw, 32px);
   flex-wrap: nowrap;
+  white-space: nowrap;
 }
 /* the username can be long: it is cut, and hidden when the bar is tight */
 .user-label {
@@ -362,13 +365,9 @@ const links = [
   }
 }
 
-/* the labels of the menu give way to the icons before the bar gets crowded */
-@media screen and (max-width: 1300px) {
+/* a narrow desktop bar: the names alone, so that the menu stays clear of the logo */
+@media screen and (max-width: 1150px) {
   .nav-icon {
-    width: 23px;
-    height: 23px;
-  }
-  .nav-label {
     display: none;
   }
 }

@@ -55,6 +55,7 @@ const tiles = [
     text: 'Microphones and sound cards.',
   },
 ];
+const openNews = ref({}); // by title: the news shown in full
 const news = [
   {
     date: '03/12/2026',
@@ -215,12 +216,13 @@ onMounted(() => {
           <v-icon class="me-2">mdi-newspaper-variant-outline</v-icon>
           What’s new?
         </h2>
-        <v-row dense>
+        <!-- all of the same height at first, each one opens on its own -->
+        <v-row dense align="start">
           <v-col v-for="item in news" :key="item.title" cols="12" sm="6" md="4">
-            <article class="news-card h-100">
+            <article class="news-card" :class="{ 'is-open': openNews[item.title] }">
               <div class="news-date">{{ item.date }}</div>
               <h3 class="news-title">{{ item.title }}</h3>
-              <p class="ma-0">
+              <p class="news-text ma-0">
                 {{ item.text
                 }}<template v-if="item.editorial"
                   >&nbsp;(<a :href="item.editorial" target="_blank" rel="noopener noreferrer"
@@ -228,15 +230,23 @@ onMounted(() => {
                   >). {{ item.after }}</template
                 >
               </p>
-              <a
-                v-if="item.link"
-                :href="item.link"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="d-inline-block mt-2"
+              <!-- its place is kept for a news without a link -->
+              <div class="news-source mt-2">
+                <a v-if="item.link" :href="item.link" target="_blank" rel="noopener noreferrer">
+                  {{ item.site }} <v-icon size="15">mdi-open-in-new</v-icon>
+                </a>
+              </div>
+              <v-btn
+                variant="text"
+                size="small"
+                color="primary"
+                class="px-0 mt-1"
+                :aria-expanded="!!openNews[item.title]"
+                :append-icon="openNews[item.title] ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                @click="openNews[item.title] = !openNews[item.title]"
               >
-                {{ item.site }} <v-icon size="15">mdi-open-in-new</v-icon>
-              </a>
+                {{ openNews[item.title] ? 'Show less' : 'Read more' }}
+              </v-btn>
             </article>
           </v-col>
         </v-row>
@@ -786,5 +796,22 @@ a:hover {
   margin: 2px 0 6px;
   font-size: 1.1rem;
   font-weight: 700;
+  line-height: 1.35;
+  min-height: 2.7em; /* two lines, for a short title too */
+}
+.news-text {
+  line-height: 1.5;
+  min-height: 4.5em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.is-open .news-text {
+  display: block;
+}
+.news-source {
+  min-height: 1.5em;
 }
 </style>
