@@ -17,9 +17,9 @@ const { smAndDown } = useDisplay();
 
 const links = [
   { to: '/vocalizations', label: 'Vocalizations', icon: AudioLines },
+  { to: '/dataset', label: 'Dataset', icon: Database },
   { to: '/software', label: 'Software', icon: MonitorCog },
   { to: '/hardware', label: 'Hardware', icon: Mic },
-  { to: '/dataset', label: 'Dataset', icon: Database },
   { to: '/team', label: 'Team', icon: Users },
 ];
 </script>

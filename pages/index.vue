@@ -196,7 +196,7 @@ onMounted(() => {
 
     <v-container class="py-8">
       <!-- Where to go -->
-      <v-row>
+      <v-row class="tiles-grid">
         <v-col v-for="tile in tiles" :key="tile.to" cols="12" sm="6" md="3">
           <v-card :to="tile.to" variant="outlined" class="tile h-100" rounded="xl">
             <v-card-text class="d-flex flex-column ga-2">
@@ -570,6 +570,119 @@ a:hover {
   opacity: 0;
 }
 
+/* A discreet red light runs around the border of the tiles, as on the missions of PHEN-ICS.
+   Idle: one tile after the other (32 s loop, 8 s each), one slow turn per pass, then it fades.
+   Hover: the second ring fades in and turns at a steady pace; --tile-b turns on the tile itself,
+   so entering and leaving never restarts anything. */
+@property --tile-a {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --tile-b {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+.tile::before,
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 2px;
+  opacity: 0;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  filter: drop-shadow(0 0 5px rgba(229, 57, 53, 0.5));
+}
+/* the idle line is thinner than the hover one */
+.tile::before {
+  padding: 1px;
+  filter: drop-shadow(0 0 3px rgba(229, 57, 53, 0.4));
+  background: conic-gradient(
+    from var(--tile-a),
+    transparent 0 68%,
+    rgba(229, 57, 53, 0.15) 76%,
+    #e53935 90%,
+    #c62828 97%,
+    transparent 100%
+  );
+}
+.tile::after {
+  background: conic-gradient(
+    from var(--tile-b),
+    transparent 0 68%,
+    rgba(229, 57, 53, 0.15) 76%,
+    #e53935 90%,
+    #c62828 97%,
+    transparent 100%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    animation: tile-angle 3.2s linear infinite;
+  }
+  .tile::before {
+    animation: tile-idle 32s ease-in-out infinite;
+    transition: visibility 0s 0.35s;
+  }
+  .tiles-grid > :nth-child(2) .tile::before {
+    animation-delay: 8s;
+  }
+  .tiles-grid > :nth-child(3) .tile::before {
+    animation-delay: 16s;
+  }
+  .tiles-grid > :nth-child(4) .tile::before {
+    animation-delay: 24s;
+  }
+  .tile::after {
+    transition: opacity 0.35s ease;
+  }
+  .tile:hover::after {
+    opacity: 1;
+  }
+  /* while the pointer is on one tile, the idle sweep stops on all of them */
+  .tiles-grid:has(.tile:hover) .tile::before {
+    visibility: hidden;
+  }
+  @keyframes tile-angle {
+    from {
+      --tile-b: 0deg;
+    }
+    to {
+      --tile-b: 360deg;
+    }
+  }
+  @keyframes tile-idle {
+    0% {
+      --tile-a: 0deg;
+      opacity: 0;
+    }
+    2% {
+      opacity: 1;
+    }
+    21% {
+      opacity: 1;
+    }
+    22.5% {
+      --tile-a: 360deg;
+      opacity: 0;
+    }
+    100% {
+      --tile-a: 360deg;
+      opacity: 0;
+    }
+  }
+}
+
 .tile:hover .tile-icon {
   color: rgb(var(--v-theme-primary));
   animation: wiggle 0.5s ease-in-out;
@@ -597,7 +710,6 @@ a:hover {
   text-decoration: none;
   transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-  border-color: #222;
 }
 
 /* a light link next to the counter: the words, and an arrow in a ring that goes down */
@@ -776,6 +888,10 @@ a:hover {
   }
   .tile:hover .tile-icon {
     animation: none;
+  }
+  /* no red light then: the dark border shows the hover */
+  .tile:hover {
+    border-color: #222;
   }
 }
 /* the card of a news, as in the lists of the site */
