@@ -1,0 +1,119 @@
+[
+  {
+    "name": "Avisoft CM16/CMPA",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Condenser ultrasound microphone: externally polarized condenser microphone for UltraSoundGate xx16x devices. Frequency range 2 kHz - 200 kHz, approximate sensitivity 500 mV/Pa, approximate input-referred self-noise 18 dB SPL (30-50 kHz band). It needs an additional 200 V polarization voltage, supplied by the UltraSoundGate base units (power supply 5 V, 7 mA).",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: CM16/CMPA microphone",
+        "url": "https://avisoft.com/ultrasound-microphones/cm16-cmpa/"
+      }
+    ],
+    "type": "microphone"
+  },
+  {
+    "name": "Avisoft Polaroid/CMPA",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Externally polarized condenser microphone for UltraSoundGate xx16 devices, built on a Polaroid electrostatic transducer: best sensitivity of all available Avisoft microphones in the 20-60 kHz range. Frequency range 10 kHz - 150 kHz. Comparable to the CM16 capsule but with a larger backplate and a slightly thicker metal film diaphragm. Listed by Avisoft under discontinued products.",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: Polaroid/CMPA microphone",
+        "url": "https://avisoft.com/discontinued-products/polaroid-cmpa/"
+      }
+    ],
+    "type": "microphone"
+  },
+  {
+    "name": "Avisoft UltraSoundGate 116H",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Ultrasound recording interface (USB 2.0) with one balanced analog input, a trigger button and an acoustic monitoring output. One channel, sampling rates from 50 to 1000 kHz, 16 or 8 bit resolution. Supplied with Avisoft-RECORDER USGH; needs a PC with at least an Intel Atom at 1 GHz running Windows Vista to 11.",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: UltraSoundGate 116H",
+        "url": "https://avisoft.com/ultrasoundgate/116h/"
+      }
+    ],
+    "type": "soundcard"
+  },
+  {
+    "name": "Avisoft UltraSoundGate 416-200",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Older UltraSoundGate ultrasound recording interface with four balanced analog inputs (4 separate A/D converters), a USB 1.1 interface (isochronous full-speed mode) and a water-proof transport case. At 16 bit: up to 500 kHz with one channel and 250 kHz with two channels; with four channels, 8 bit, up to 250 kHz. Listed by Avisoft under discontinued products.",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: UltraSoundGate 416-200 (archived page)",
+        "url": "https://www.avisoft.com/discontinued/usg416.htm"
+      }
+    ],
+    "type": "soundcard"
+  },
+  {
+    "name": "Avisoft UltraSoundGate 416H",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Ultrasound recording interface (USB 2.0) with four balanced analog inputs, each with its own A/D converter. Sampling rates from 50 to 750 kHz (up to 4 x 750 kHz at 16 bit), 16 or 8 bit resolution. Supplied with Avisoft-RECORDER USGH; needs a PC with at least an Intel Core i5 at 1 GHz running Windows Vista to 11.",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: UltraSoundGate 416H",
+        "url": "https://avisoft.com/ultrasoundgate/416h/"
+      }
+    ],
+    "type": "soundcard"
+  },
+  {
+    "name": "Avisoft UltraSoundGate 416Hb",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Ultrasound recording interface (USB 2.0) with four balanced analog inputs, each with its own A/D converter. Sampling rates from 50 to 300 kHz (up to 4 x 300 kHz at 16 bit), 16 or 8 bit resolution. Supplied with Avisoft-RECORDER USGH; needs a PC with at least an Intel Core i5 at 1 GHz running Windows Vista to 11.",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: UltraSoundGate 416Hb",
+        "url": "https://avisoft.com/ultrasoundgate/416hb/"
+      }
+    ],
+    "type": "soundcard"
+  },
+  {
+    "name": "Avisoft USG Electret Ultrasound Microphone",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "Cost-effective electret ultrasound microphone for UltraSoundGate devices, built around a Knowles SPM-series electret capsule (Avisoft part #40003, 5 V and 14 mA supplied by UltraSoundGate xx16x). Approximate input-referred self-noise 24 dB SPL (30-50 kHz band); the page notes relatively poor flatness of the frequency response. Listed by Avisoft under discontinued products.",
+    "references": [
+      {
+        "name": "Avisoft Bioacoustics: USG Electret Ultrasound Microphone (Knowles SPM)",
+        "url": "https://avisoft.com/discontinued-products/knowlesspm/"
+      }
+    ],
+    "type": "microphone"
+  },
+  {
+    "name": "CED Micro 1401-3",
+    "made_by": "Cambridge Electronic Design Limited, Cambridge, UK",
+    "description": "Low-cost, versatile data acquisition unit with four waveform inputs (expandable to 16, 28, 64 or 128), a 16-bit ADC with a 500 kHz maximum aggregate sampling rate, two waveform outputs, 16 digital inputs and 16 digital outputs and a USB 2.0 host interface. Used with CED's Spike2 and Signal software.",
+    "references": [
+      {
+        "name": "CED: Micro1401-3 data sheet",
+        "url": "https://ced.co.uk/img/Micro3en.pdf"
+      }
+    ],
+    "type": "soundcard"
+  },
+  {
+    "name": "CM16",
+    "made_by": "Avisoft Bioacoustics",
+    "description": "",
+    "references": [],
+    "type": "microphone"
+  },
+  {
+    "name": "NOLDUS",
+    "made_by": "",
+    "description": "",
+    "references": [],
+    "type": "microphone"
+  },
+  {
+    "name": "Ultrasound Noldus",
+    "made_by": "",
+    "description": "",
+    "references": [],
+    "type": "soundcard"
+  }
+]

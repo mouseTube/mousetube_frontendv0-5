@@ -8,10 +8,22 @@ Code under GPL v3.0 licence
 -->
 
 <script setup>
-// Team page
+////////////////////////////////
+// IMPORT
+////////////////////////////////
+
 import { Users } from '@lucide/vue';
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+
+useSeoMeta({
+  title: 'Team',
+  description: 'The team and the institutions behind mouseTube.',
+});
+
+////////////////////////////////
+// DATA
+////////////////////////////////
 
 const showButton = ref(false);
 const route = useRoute();
@@ -23,6 +35,10 @@ const handleScroll = () => {
     showButton.value = false;
   }
 };
+
+////////////////////////////////
+// METHODS
+////////////////////////////////
 
 function scrollToHash(hash) {
   if (hash) {
@@ -44,6 +60,10 @@ function scrollToTop() {
   });
 }
 
+////////////////////////////////
+// ON MOUNTED
+////////////////////////////////
+
 onMounted(() => {
   scrollToHash(route.hash);
   window.addEventListener('scroll', handleScroll);
@@ -52,6 +72,10 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', handleScroll);
 });
+
+////////////////////////////////
+// WATCHER
+////////////////////////////////
 
 watch(
   () => route.hash,
@@ -63,10 +87,10 @@ watch(
 
 <template>
   <v-main>
-    <v-container>
+    <v-container fluid>
       <v-row>
         <v-col>
-          <v-card variant="flat" class="mx-auto" max-width="800">
+          <v-card variant="flat" class="mx-auto" max-width="1000">
             <!-- <v-img
               cover
               :width="500"
@@ -75,9 +99,11 @@ watch(
               class="mx-auto d-block"
               style="min-height: 249px"
             /> -->
-            <h1 class="ml-5 text-center mt-1"><Users /> Team and information</h1>
+            <div class="d-flex align-center mt-1 mb-4">
+              <h1><Users /> Team and information</h1>
+            </div>
 
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card class="mx-auto my-2 pt-2 pl-2 rounded-lg border elevation-3" variant="tonal">
                 <v-card-title class="font-weight-bold mx-4 my-4">
                   <v-icon class="me-2">mdi-account-group-outline</v-icon>
@@ -100,15 +126,10 @@ watch(
                       >, Fr)
                     </v-list-item>
                     <v-list-item
-                      ><strong>Nicolas Torquet</strong> (Research and Development pole -
-                      <nuxt-link to="http://www.ics-mci.fr/en/" target="_blank"
-                        >Institut Clinique de la Souris</nuxt-link
-                      >
-                      -
-                      <nuxt-link to="https://www.igbmc.fr/" target="_blank"
-                        >CNRS UMR 7104 - Institut de Génétique et de Biologie Moléculaire et
-                        Cellulaire: IGBMC</nuxt-link
-                      >, Fr)
+                      ><strong>Nicolas Torquet</strong> (Neuro-Ethology Research and Development
+                      team,
+                      <nuxt-link to="https://phen-ics.cnrs.fr/" target="_blank">PHEN-ICS</nuxt-link>
+                      - CNRS UAR 2062, Fr)
                     </v-list-item>
                     <v-list-item
                       ><strong>Emma Cahill</strong> (PhD - lecturer at
@@ -123,9 +144,7 @@ watch(
                     <v-list-item
                       ><strong>Laurent Bouri</strong> (Web developer - Research and Development pole
                       -
-                      <nuxt-link to="http://www.ics-mci.fr/en/" target="_blank"
-                        >Institut Clinique de la Souris</nuxt-link
-                      >
+                      <nuxt-link to="https://phen-ics.cnrs.fr/" target="_blank">PHEN-ICS</nuxt-link>
                       -
                       <nuxt-link to="https://www.igbmc.fr/" target="_blank"
                         >CNRS UMR 7104 - Institut de Génétique et de Biologie Moléculaire et
@@ -137,7 +156,7 @@ watch(
               </v-card>
             </v-card-item>
 
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card
                 id="contact"
                 class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3"
@@ -177,7 +196,7 @@ watch(
               </v-card>
             </v-card-item>
 
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3" variant="tonal">
                 <v-card-title class="font-weight-bold mx-4 my-4">
                   <v-icon class="me-2">mdi-bookshelf</v-icon>
@@ -208,7 +227,7 @@ watch(
               </v-card>
             </v-card-item>
 
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3" variant="tonal">
                 <v-card-title class="font-weight-bold mx-4 my-4">
                   <v-icon class="me-2">mdi-multimedia</v-icon>
@@ -236,21 +255,21 @@ watch(
                       >.
                     </v-list-item>
                     <v-list-item prepend-icon="mdi-newspaper">
-                      A publication in The Biologist, the magazine from the Royal Society of Biology
-                      (RSB), presents the original framework of MouseTube and its perspectives. Read
-                      how mouseTube integrates into the scientific landscape
+                      <strong>The Biologist</strong>, the magazine of the
+                      <strong>Royal Society of Biology</strong>, published an
                       <nuxt-link
                         href="https://biologist.rsb.org.uk/can_you_squeak_up_please.html"
                         target="_blank"
-                        >here</nuxt-link
-                      >.
+                        >article</nuxt-link
+                      >
+                      presenting MouseTube and its perspectives.
                     </v-list-item>
                   </v-list>
                 </v-card-text>
               </v-card>
             </v-card-item>
 
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3" variant="tonal">
                 <v-card-title class="font-weight-bold mx-4 my-4">
                   <v-icon class="me-2">mdi-handshake-outline</v-icon>
@@ -298,7 +317,7 @@ watch(
                 </v-card-text>
               </v-card>
             </v-card-item>
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card
                 id="privacy"
                 class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3"
@@ -309,77 +328,89 @@ watch(
                   Privacy policy
                 </v-card-title>
                 <v-card-subtitle class="text-caption text-grey mx-4"
-                  >Last updated: May 5th, 2025</v-card-subtitle
+                  >Last updated: December 11th, 2026</v-card-subtitle
                 >
 
                 <v-card-text class="mt-4">
                   <p>
                     The <strong>MouseTube</strong> platform respects your privacy and complies with
-                    the <strong>General Data Protection Regulation (GDPR)</strong>.
+                    the <strong>General Data Protection Regulation (GDPR)</strong>. It is operated
+                    by the MouseTube team at PHEN-ICS (see the contact above).
                   </p>
 
                   <h3 class="text-subtitle-1 font-weight-medium mt-4">
                     1. Data Collected and Displayed
                   </h3>
                   <p>
-                    MouseTube may display limited personal data associated with audio files
-                    referenced on the platform, including:
+                    MouseTube has no visitor account. It may display limited personal data
+                    associated with the recordings and software it references:
                   </p>
                   <ul class="pl-4">
-                    <li>Full names of contributors</li>
-                    <li>Email</li>
-                    <li>Academic or professional addresses (optionally)</li>
+                    <li>Full names, institutions and countries of contributors</li>
+                    <li>E-mail addresses of software contacts</li>
+                    <li>
+                      <strong>Technical data</strong>: the address (IP) of your connection and the
+                      requests made are written in the server logs.
+                    </li>
                   </ul>
                   <p>
-                    This information is provided voluntarily by users for scientific attribution and
-                    collaboration.
+                    The names and contacts are provided by contributors for scientific attribution
+                    and collaboration. The page visits are only counted, per page and per day.
                   </p>
 
                   <h3 class="text-subtitle-1 font-weight-medium mt-4">2. Legal Basis</h3>
-                  <p>The publication of personal data on MouseTube is based on:</p>
                   <ul class="pl-4">
-                    <li>Explicit consent given at the time of submission, and/or</li>
                     <li>
-                      The legitimate interest of promoting transparency in scientific research.
+                      Names and contacts: the <strong>legitimate interest</strong> of promoting
+                      transparency and attribution in scientific research, and the consent given at
+                      the time of submission.
+                    </li>
+                    <li>
+                      The server logs: the <strong>legitimate interest</strong> of keeping the
+                      service secure.
                     </li>
                   </ul>
 
                   <h3 class="text-subtitle-1 font-weight-medium mt-4">3. Data Retention</h3>
                   <p>
-                    MouseTube does not host the actual data files. It only stores references (links)
-                    to external repositories where the data are hosted.
-                  </p>
-                  <p>
-                    These links remain visible and accessible on MouseTube as long as they are valid
-                    and publicly available, unless the data owner requests their removal.
+                    The names and e-mail addresses are kept as long as the recording or software is
+                    on MouseTube. They are deleted or corrected on request.
                   </p>
 
                   <h3 class="text-subtitle-1 font-weight-medium mt-4">4. Your Rights</h3>
                   <p>
-                    You may request access to, correction of, or deletion of your personal data by
-                    contacting us at:
-                    <a href="mailto:mousetube@igbmc.fr" class="text-primary">mousetube@igbmc.fr</a>
+                    You may request access to, correction of, deletion of, or limitation of the use
+                    of your personal data, and object to it, by contacting us at:
+                    <a href="mailto:mousetube@igbmc.fr" class="text-primary">mousetube@igbmc.fr</a>.
+                    If you think your rights are not respected, you can complain to the CNIL (<a
+                      href="https://www.cnil.fr"
+                      target="_blank"
+                      >www.cnil.fr</a
+                    >).
                   </p>
 
-                  <h3 class="text-subtitle-1 font-weight-medium mt-4">5. Hosting and Security</h3>
+                  <h3 class="text-subtitle-1 font-weight-medium mt-4">
+                    5. Files, Hosting and Third Parties
+                  </h3>
                   <p>
-                    MouseTube does not host the data files themselves. Instead, it provides curated
-                    links to externally hosted datasets, typically stored on institutional
-                    repositories or other trusted platforms.
+                    MouseTube does not host the recordings: it provides links to external
+                    repositories (Zenodo), which apply their own policy.
                   </p>
                   <p>
-                    These links and associated contributor information are publicly visible for
-                    transparency and scientific attribution. While the platform is openly
-                    accessible, administrative actions such as editing or removing content are
-                    restricted to authorized users to ensure data integrity and security.
+                    MouseTube is hosted by the <strong>IFB</strong> (Institut Français de
+                    Bioinformatique), in France.
                   </p>
 
                   <h3 class="text-subtitle-1 font-weight-medium mt-4">6. Cookies</h3>
-                  <p>MouseTube does not use any tracking or analytics cookies.</p>
+                  <p>
+                    MouseTube does not use any tracking or analytics cookies. Only the
+                    administration sign-in uses cookies. If you turn off the Christmas theme, this
+                    choice is kept in your browser.
+                  </p>
                 </v-card-text>
               </v-card>
             </v-card-item>
-            <v-card-item>
+            <v-card-item class="px-0">
               <v-card
                 id="term"
                 class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3"
@@ -469,6 +500,60 @@ watch(
                 </v-card-text>
               </v-card>
             </v-card-item>
+            <v-card-item class="px-0">
+              <v-card
+                id="legal"
+                class="mx-auto my-2 pt-1 pl-2 rounded-lg border elevation-3"
+                variant="tonal"
+              >
+                <v-card-title class="font-weight-bold mx-4 my-4">
+                  <v-icon class="me-2">mdi-gavel</v-icon>
+                  Legal notice
+                </v-card-title>
+                <v-card-subtitle class="text-caption text-grey mx-4">
+                  Last updated: November 25th, 2026
+                </v-card-subtitle>
+
+                <v-card-text class="mt-4">
+                  <h3 class="text-subtitle-1 font-weight-medium">Publisher</h3>
+                  <p>
+                    The <strong>MouseTube</strong> team, PHEN-ICS (PHENotypage et Ingénierie
+                    préClinique des Systèmes d’organismes modèles), CNRS UAR 2062, Illkirch, France.
+                  </p>
+                  <p>
+                    Contact:
+                    <a href="mailto:mousetube@igbmc.fr" class="text-primary">mousetube@igbmc.fr</a>
+                  </p>
+
+                  <h3 class="text-subtitle-1 font-weight-medium mt-4">Director of publication</h3>
+                  <p>
+                    Nicolas Torquet, Neuro-Ethology Research and Development, PHEN-ICS (CNRS UAR
+                    2062).
+                  </p>
+
+                  <h3 class="text-subtitle-1 font-weight-medium mt-4">Hosting</h3>
+                  <p>
+                    <nuxt-link to="https://www.france-bioinformatique.fr/" target="_blank"
+                      >IFB – Institut Français de Bioinformatique</nuxt-link
+                    >, France.
+                  </p>
+
+                  <h3 class="text-subtitle-1 font-weight-medium mt-4">Intellectual property</h3>
+                  <p>
+                    The source code is released under the GNU General Public License v3 (see the
+                    terms of use above). The recordings and their descriptions remain the property
+                    of the laboratories that contributed them, under the license given with each
+                    record.
+                  </p>
+
+                  <h3 class="text-subtitle-1 font-weight-medium mt-4">Personal data</h3>
+                  <p>
+                    See the <nuxt-link to="/team#privacy">privacy policy</nuxt-link> for the data
+                    collected, how long they are kept, and how to exercise your rights.
+                  </p>
+                </v-card-text>
+              </v-card>
+            </v-card-item>
           </v-card>
         </v-col>
       </v-row>
@@ -488,12 +573,14 @@ watch(
 
 <style scoped>
 a {
-  text-decoration: none;
-  color: #b71c1c;
+  color: #222;
+  text-decoration: underline;
+  text-decoration-color: #bbb;
+  text-underline-offset: 3px;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration-color: #c62828;
 }
 
 .max-v-list-height {
