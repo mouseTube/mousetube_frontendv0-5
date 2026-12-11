@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { AudioLines } from '@lucide/vue';
 import FileDetails from '@/components/FileDetails.vue';
+import UsvDetections from '@/components/UsvDetections.vue';
 import { doiLink, downloadLink } from '@/composables/zenodoLink';
 import { countDownload, fileFacts, fileName, personName } from '@/composables/fileFacts';
 
@@ -124,6 +125,11 @@ const copy = async (what: string, text: string) => {
               {{ experiment.protocol.description }}
             </p>
             <p v-if="file.notes"><strong>Notes:</strong> {{ file.notes }}</p>
+          </section>
+
+          <section v-if="file.usv_detections?.length" class="o-card">
+            <h2 class="o-card__title"><v-icon size="18">mdi-waveform</v-icon> USV detections</h2>
+            <UsvDetections :file-id="file.id" :detections="file.usv_detections" />
           </section>
 
           <section v-if="images.length" class="o-card">

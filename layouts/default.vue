@@ -646,6 +646,9 @@ h1 {
 .o-row small {
   color: #777;
 }
+.o-row a {
+  overflow-wrap: anywhere; /* long file names, on a phone */
+}
 .o-image {
   margin: 0;
 }
